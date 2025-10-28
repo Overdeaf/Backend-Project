@@ -23,10 +23,7 @@ datas = {}
  
 data_obj = read_csv_to_obj(file_path, selected_columns) 
  
-# Sort the DataFrame by 'courseId'
-# Convert the datas dictionary to a pandas DataFrame
-#datas_df = pd.DataFrame.from_dict(datas, orient='index').reset_index().rename(columns = {'index':'courseId'})
-
+#Format data for 2 type course
 merged_df = (
     data_obj.groupby(["COURSECODE", "COURSENAME"])
     .agg({
@@ -40,40 +37,4 @@ merged_df = (
 datas_df = merged_df.sort_values(by='COURSECODE')
 datas_df.to_csv('CourseDataFromDG.csv', index=False)
 
-"""data_obj = pd.DataFrame(data_obj).rename(columns={
-    'COURSECODE':'courseId', 
-    'COURSENAME':'courseTitle', 
-    'TEACHTYPE':'courseType', 
-    'LECTURECREDIT':'creditLect', 
-    'NONLECTURECREDIT':'creditNonLect', 
-    'TOTALCREDIT':'creditTotal'
-    })"""
-
-"""
-if data_obj is not None:
-    for i in range(len(data_obj)):
-        course_code = data_obj["COURSECODE"][i]
-        teach_type = data_obj["TEACHTYPE"][i]
-        if(course_code in datas):                      
-            if(datas[course_code]["courseType"] != teach_type):
-                datas[course_code] = {} 
-                datas[course_code]["courseId"] = data_obj["COURSECODE"][i]
-                datas[course_code]["courseTitle"] = data_obj['COURSENAME'][i]
-                datas[course_code]["courseType"] = data_obj['TEACHTYPE'][i]
-                datas[course_code]["creditLect"] = data_obj['LECTURECREDIT'][i]
-                datas[course_code]["creditNonLect"] = data_obj['NONLECTURECREDIT'][i]
-                datas[course_code]["creditTotal"] = data_obj['TOTALCREDIT'][i]                            
-               
-                #if(str(course_code)[:4] == '2301'):
-                    #print(course_code)
-
-        elif(course_code not in datas):            
-            datas[course_code] = {} 
-            datas[course_code]["courseId"] = data_obj["COURSECODE"][i]
-            datas[course_code]["courseTitle"] = data_obj['COURSENAME'][i]
-            datas[course_code]["courseType"] = data_obj['TEACHTYPE'][i]
-            datas[course_code]["creditLect"] = data_obj['LECTURECREDIT'][i]
-            datas[course_code]["creditNonLect"] = data_obj['NONLECTURECREDIT'][i]
-            datas[course_code]["creditTotal"] = data_obj['TOTALCREDIT'][i]
-            
-"""
+ 

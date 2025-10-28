@@ -9,6 +9,5 @@ def read_csv_to_obj(file_path):
     
 file_path = 'DG0206 (1).csv'
 data_obj = read_csv_to_obj(file_path)
-#print(data_obj)
 datas_df = data_obj.sort_values(["COURSECODE", "ROWSEQ"])
 datas_df.to_csv('DG0206 (1).csv', index=False)
